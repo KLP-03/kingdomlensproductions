@@ -1,4 +1,7 @@
-function showPage(id) {
+var PAGES = ["home", "about", "portfolio", "pricing", "booking"];
+var PAGE_ALIASES = { work: "portfolio", services: "pricing", book: "booking" };
+
+function showPage(id, fromUrl) {
   document.querySelectorAll(".yt-thumb").forEach(function(thumb) {
     resetYT(thumb);
   });
@@ -6,9 +9,31 @@ function showPage(id) {
     p.classList.remove("active");
   });
   document.getElementById(id).classList.add("active");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: fromUrl ? "auto" : "smooth" });
   closeMobileNav();
+  // Keep the address bar in sync so every page has a shareable link
+  if (!fromUrl) {
+    var newHash = id === "home" ? "" : "#" + id;
+    if (location.hash !== newHash) {
+      try {
+        history.pushState(null, "", newHash || location.pathname + location.search);
+      } catch (err) {
+        // Some local previews (opening the file directly) block this; the page still switches
+      }
+    }
+  }
 }
+
+// Open the page named in the link, e.g. kingdomlensproductions.com/#portfolio
+function routeFromUrl() {
+  var id = location.hash.replace("#", "").toLowerCase();
+  id = PAGE_ALIASES[id] || id;
+  if (PAGES.indexOf(id) === -1) id = "home";
+  showPage(id, true);
+}
+
+window.addEventListener("popstate", routeFromUrl);
+routeFromUrl();
 
 function closeMobileNav() {
   var nav = document.getElementById("mobileNav");
@@ -44,6 +69,8 @@ function loadYT(el) {
   iframe.src = "https://www.youtube.com/embed/" + vid + "?autoplay=1&rel=0&playsinline=1";
   iframe.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
   iframe.allowFullscreen = true;
+  // YouTube needs to see which site is embedding the video
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
   el.innerHTML = "";
   el.appendChild(iframe);
   el.onclick = null;
