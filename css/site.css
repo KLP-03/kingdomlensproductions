@@ -79,7 +79,6 @@ h1{font-size:clamp(50px,9.2vw,132px);line-height:.88}
 .about p{max-width:38em;color:var(--soft)}
 .about h2{margin-bottom:clamp(20px,2.4vw,32px)}
 .about .verse{max-width:none;margin:clamp(32px,4vw,48px) 0 0;padding-top:clamp(24px,3vw,32px);border-top:1px solid var(--line);font:italic 500 clamp(26px,3vw,38px)/1.25 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
-.verse cite{display:block;margin-top:8px;font:500 16px/1.5 "DM Sans",sans-serif;color:var(--soft)}
 
 .faq{border-top:1px solid var(--line)}
 .faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px clamp(28px,6vw,96px);align-items:start}
