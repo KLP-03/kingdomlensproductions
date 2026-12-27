@@ -39,8 +39,8 @@ nav .btn{min-height:44px;padding:8px 20px;font-size:16px}
 .hero-text{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:clamp(40px,6vw,88px) clamp(28px,4vw,64px) clamp(40px,6vw,88px) max(var(--gutter),calc((100vw - 1240px)/2))}
 h1{font-size:clamp(46px,5.9vw,88px)}
 .hero-text p{max-width:33em;font-size:clamp(17px,1.5vw,20px);color:var(--soft)}
-.hero-photo{position:relative}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 30%}
+.hero-photo{position:relative;overflow:hidden}
+.hero-photo img{position:absolute;top:50%;left:4%;width:auto;max-width:none;height:min(112%,900px);transform:translateY(-50%)}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
 
 .names{border-block:1px solid var(--line);padding:26px var(--gutter)}
@@ -68,11 +68,9 @@ h1{font-size:clamp(46px,5.9vw,88px)}
 .film:not(.lead) h3{margin-top:20px}
 .film p{color:var(--soft);max-width:36em}
 
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,96px);align-items:center}
-.about img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.about blockquote{margin:0 0 28px;font:italic 500 clamp(30px,3.8vw,48px)/1.15 "Cormorant Garamond",Georgia,serif;color:var(--gold);text-wrap:balance}
+.about blockquote{margin:0 0 36px;font:italic 500 clamp(38px,6vw,80px)/1.15 "Cormorant Garamond",Georgia,serif;color:var(--gold);text-wrap:balance}
+.about .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(28px,5vw,72px)}
 .about p{max-width:38em;color:var(--soft)}
-.about p+p{margin-top:16px}
 
 .faq{border-top:1px solid var(--line)}
 .faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px clamp(28px,6vw,96px);align-items:start}
@@ -111,8 +109,9 @@ footer a:hover{color:var(--gold)}
 @media(max-width:640px){
   .hero{grid-template-columns:minmax(0,1fr);min-height:0}
   .hero-text{padding-inline:var(--gutter)}
-  .hero-photo{aspect-ratio:1/1}
-  .films,.about{grid-template-columns:minmax(0,1fr)}
+  .hero-photo{aspect-ratio:1/.8}
+  .hero-photo img{left:50%;height:auto;width:108%;top:0;transform:translateX(-50%)}
+  .films,.about .cols{grid-template-columns:minmax(0,1fr)}
   .acts .btn,.after .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
