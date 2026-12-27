@@ -148,6 +148,7 @@ form .btn.busy::after{content:"";position:absolute;inset:0;background:var(--gold
 
 .film.tall{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);align-items:end}
 .tall .play,.tall .frame{aspect-ratio:9/16}
+.still{width:100%;aspect-ratio:9/16;object-fit:cover}
 .film.tall h3{margin-top:0}
 @media(max-width:1000px) and (min-width:641px){.film.tall:nth-child(n){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px}.film.tall h3{font-size:24px}}
 /* A tall video with no partner takes the middle of the row */
