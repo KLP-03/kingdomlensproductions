@@ -16,6 +16,7 @@
 // Videos: YouTube only loads after someone presses play. One plays at a time.
 {
   let stop = null;
+  window.stopVideo = () => { if (stop) stop(); };
   window.wirePlay = btn => {
     const img = btn.querySelector('img');
     const ready = () => btn.classList.remove('wait');
@@ -76,4 +77,46 @@ if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: 
     btn.style.translate = (x * 12 / r.width).toFixed(1) + 'px ' + (y * 10 / r.height).toFixed(1) + 'px';
   });
   document.documentElement.addEventListener('pointerleave', release);
+}
+
+// The aperture in the logo opens once per visit, and closes while the mouse or keyboard is on it
+{
+  const link = document.querySelector('header a:has(.iris)') || document.querySelector('.iris')?.closest('a');
+  const blades = [...document.querySelectorAll('.iris path')];
+  if (link && blades.length === 6 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rest = blades.map(b => b.getAttribute('d'));
+    const R = 60.637, cx = 656.716, cy = 486.511, h = Math.sqrt(3) / 2;
+    // t = 0 is the logo as drawn, t = 1 is fully closed. The blades slide in and twist like a real lens.
+    const draw = t => {
+      if (t <= 0) return blades.forEach((b, i) => b.setAttribute('d', rest[i]));
+      const d = 25.89 + (.7 - 25.89) * t, g = 7.85 + (1.4 - 7.85) * t, m = d - g;
+      const a = Math.sqrt(R * R - d * d), c = Math.sqrt(R * R - m * m);
+      const pts = [[(g - d / 2) / h, -d], [a, -d], [c / 2 - h * m, -h * c - m / 2]];
+      blades.forEach((b, i) => {
+        const turn = (i * 60 + 55 * t) * Math.PI / 180, cos = Math.cos(turn), sin = Math.sin(turn);
+        const [v, p, q] = pts.map(([x, y]) => (cx + x * cos - y * sin).toFixed(2) + ' ' + (cy + x * sin + y * cos).toFixed(2));
+        b.setAttribute('d', `M${v}L${p}A${R} ${R} 0 0 0 ${q}Z`);
+      });
+    };
+    let at = 0, frame = 0;
+    const go = (to, ms) => {
+      cancelAnimationFrame(frame);
+      const from = at, start = performance.now(), time = ms * Math.max(.35, Math.abs(to - from));
+      const step = now => {
+        const k = Math.min(1, (now - start) / time);
+        at = from + (to - from) * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2);
+        draw(at);
+        if (k < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+    const mouse = e => e.pointerType !== 'touch';
+    link.addEventListener('pointerenter', e => { if (mouse(e)) go(1, 420); });
+    link.addEventListener('pointerleave', e => { if (mouse(e)) go(0, 520); });
+    link.addEventListener('focus', () => { if (link.matches(':focus-visible')) go(1, 420); });
+    link.addEventListener('blur', () => go(0, 520));
+    let seen = true;
+    try { seen = sessionStorage.getItem('opened'); sessionStorage.setItem('opened', '1'); } catch { /* storage is off */ }
+    if (!seen) { at = 1; draw(1); setTimeout(() => { if (!link.matches(':hover')) go(0, 900); }, 250); }
+  }
 }

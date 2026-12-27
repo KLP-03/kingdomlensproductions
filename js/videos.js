@@ -85,16 +85,19 @@
     return box;
   });
 
+  window.layVideos = list => boxes(arrange(list));
+
   // Portfolio: each press adds the next few in the same pattern
   const showMore = rest => {
     const b = el('button', 'show-more');
     b.type = 'button';
     b.textContent = 'Show more';
-    b.addEventListener('click', () => {
+    b.addEventListener('click', e => {
       const more = boxes(arrange(rest.splice(0, LIMIT)));
       b.before(...more);
       if (!rest.length) b.remove();
-      more[0].querySelector('.play').focus({ preventScroll: true });
+      if (e.isTrusted) more[0].querySelector('.play').focus({ preventScroll: true });
+      document.dispatchEvent(new Event('videos'));
     });
     return b;
   };
