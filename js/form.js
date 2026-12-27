@@ -34,6 +34,9 @@
       needs[0].focus();
       return;
     }
+    // Each lead gets its own subject line, so Gmail doesn't stack them together
+    const who = ['name', 'business'].map(id => document.getElementById(id).value.replace(/\s+/g, ' ').trim().slice(0, 60)).filter(Boolean).join(', ');
+    if (who) form.querySelector('[name=subject]').value = 'New project request: ' + who;
     send.classList.add('busy');
     status.textContent = 'Sending your project...';
   });
