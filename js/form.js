@@ -5,6 +5,10 @@
   const eventRow = document.getElementById('event');
   const error = document.getElementById('need-error');
   const send = form.querySelector('button[type=submit]');
+  const status = document.createElement('p');
+  status.className = 'sending';
+  status.setAttribute('role', 'status');
+  send.after(status);
 
   // Event questions only show when event coverage is chosen
   const showEvent = () => {
@@ -31,9 +35,9 @@
       return;
     }
     send.classList.add('busy');
-    send.textContent = 'Sending...';
+    status.textContent = 'Sending your project...';
   });
 
   // Reset the button if someone comes back with the browser's back button
-  addEventListener('pageshow', () => { send.classList.remove('busy'); send.textContent = 'Send My Project'; showEvent(); });
+  addEventListener('pageshow', () => { send.classList.remove('busy'); status.textContent = ''; showEvent(); });
 }

@@ -18,11 +18,12 @@
   let stop = null;
   document.querySelectorAll('.play').forEach(btn => {
     const img = btn.querySelector('img');
-    const drop = () => img.remove();
+    const ready = () => btn.classList.remove('wait');
+    const drop = () => { img.remove(); ready(); };
     // YouTube sends a tiny gray image when a video has no large thumbnail
-    const check = () => { if (img.naturalWidth <= 120) drop(); };
+    const check = () => { img.naturalWidth <= 120 ? drop() : ready(); };
     img.addEventListener('error', drop);
-    if (img.complete && img.currentSrc) check(); else img.addEventListener('load', check);
+    if (img.complete && img.currentSrc) check(); else { btn.classList.add('wait'); img.addEventListener('load', check); }
     btn.addEventListener('click', () => {
       if (stop) stop();
       const frame = document.createElement('div');
@@ -55,4 +56,23 @@ if (document.getElementById('reel')) {
   b.addEventListener('click', () => v.paused ? v.play().catch(show) : v.pause());
   show();
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(show);
+}
+
+// Gold buttons lean toward the mouse. Off for touch screens and reduced motion.
+if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  let held = null;
+  const release = () => { if (held) { held.classList.remove('pull'); held.style.translate = ''; held = null; } };
+  document.addEventListener('pointermove', e => {
+    const btn = e.target.closest?.('.btn:not(.busy)');
+    if (btn !== held) release();
+    if (!btn) return;
+    held = btn;
+    btn.classList.add('pull');
+    const r = btn.getBoundingClientRect();
+    const t = btn.style.translate.split(' ').map(parseFloat);
+    const x = e.clientX - (r.left - (t[0] || 0)) - r.width / 2;
+    const y = e.clientY - (r.top - (t[1] || 0)) - r.height / 2;
+    btn.style.translate = (x * 12 / r.width).toFixed(1) + 'px ' + (y * 10 / r.height).toFixed(1) + 'px';
+  });
+  document.documentElement.addEventListener('pointerleave', release);
 }
