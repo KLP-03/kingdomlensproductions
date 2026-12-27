@@ -49,6 +49,8 @@
     <form id="project" name="project" method="POST" action="/start/thanks/" data-netlify="true" netlify-honeypot="website-url">
       <input type="hidden" name="form-name" value="project">
       <input type="hidden" name="subject" value="New project request from the KLP website">
+      <input type="hidden" name="offer" id="offer-name" disabled>
+      <p class="asking" id="asking" hidden>You're asking about <strong></strong></p>
       <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website-url" tabindex="-1" autocomplete="off"></label></p>
 
       <div class="two">
