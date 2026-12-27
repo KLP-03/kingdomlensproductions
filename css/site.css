@@ -173,6 +173,21 @@ form .btn.busy::after{content:"";position:absolute;inset:0;background:var(--gold
 dt{font:400 clamp(26px,2.6vw,34px)/1 "Bebas Neue",Impact,sans-serif;margin-bottom:10px}
 dd{margin:0;color:var(--soft);max-width:34em}
 .who{margin-top:clamp(32px,4vw,48px);max-width:24em;font:italic 500 clamp(26px,3vw,38px)/1.25 "Cormorant Garamond",Georgia,serif;color:var(--gold);text-wrap:pretty}
+/* The monthly offer, run from the spreadsheet */
+.offer{background:var(--gold);color:var(--black);padding:clamp(56px,7vw,96px) var(--gutter)}
+.offer .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px clamp(32px,6vw,88px);align-items:center}
+.offer:not(:has(.offer-list:not([hidden]))) .wrap{grid-template-columns:minmax(0,1fr)}
+.offer h2{font-size:clamp(52px,8vw,112px);line-height:.9;overflow-wrap:anywhere}
+.offer-text{max-width:34em;margin:22px 0 28px;font-size:19px;white-space:pre-line}
+.offer-price{display:block;margin:0 0 24px;font:400 clamp(40px,5vw,64px)/1 "Bebas Neue",Impact,sans-serif}
+.offer-last{margin-top:16px;font-weight:600}
+.offer-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--black)}
+.offer-list li{padding:18px 0;border-bottom:1px solid rgba(8,8,8,.4);font-size:19px;font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.offer-list .head{font:400 34px/1 "Bebas Neue",Impact,sans-serif}
+.offer :focus-visible{outline-color:var(--black)}
+.offer [hidden]{display:none}
+.asking{margin-bottom:28px;padding:14px 18px;border:1px solid var(--gold)}
+.asking strong{color:var(--gold-light);overflow-wrap:anywhere}
 .price{background:var(--gold);color:var(--black);padding:clamp(40px,5vw,64px) var(--gutter)}
 .price .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px clamp(32px,6vw,88px);align-items:center}
 .price strong{font:400 clamp(60px,9vw,124px)/.9 "Bebas Neue",Impact,sans-serif}
@@ -235,7 +250,7 @@ dd{margin:0;color:var(--soft);max-width:34em}
   .rows a{grid-template-columns:minmax(0,1fr) auto}
   .rows p{grid-column:1/-1;grid-row:2}
   .film.tall:nth-child(n){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
-  .price .wrap,.start,.faq .wrap,.film.lead{grid-template-columns:minmax(0,1fr)}
+  .price .wrap,.offer .wrap,.start,.faq .wrap,.film.lead{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
   .acts{width:100%}

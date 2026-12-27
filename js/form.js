@@ -21,6 +21,16 @@
   needs.forEach(n => { if (wanted.includes(n.value)) n.checked = true; });
   showEvent();
 
+  // A link like /start/?offer=The+Launch+Pack says which offer they came from
+  const offer = (new URLSearchParams(location.search).get('offer') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (offer) {
+    const field = document.getElementById('offer-name'), note = document.getElementById('asking');
+    field.value = offer;
+    field.disabled = false;
+    note.querySelector('strong').textContent = offer;
+    note.hidden = false;
+  }
+
   form.addEventListener('change', e => {
     if (!needs.includes(e.target)) return;
     showEvent();
@@ -36,7 +46,7 @@
     }
     // Each lead gets its own subject line, so Gmail doesn't stack them together
     const who = ['name', 'business'].map(id => document.getElementById(id).value.replace(/\s+/g, ' ').trim().slice(0, 60)).filter(Boolean).join(', ');
-    if (who) form.querySelector('[name=subject]').value = 'New project request: ' + who;
+    if (who) form.querySelector('[name=subject]').value = (offer ? 'Offer request (' + offer + '): ' : 'New project request: ') + who;
     send.classList.add('busy');
     status.textContent = 'Sending your project...';
   });
