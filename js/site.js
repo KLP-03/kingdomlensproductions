@@ -37,3 +37,19 @@
     });
   });
 }
+
+// Background reel: plays by itself unless the visitor's device asks for less motion
+{
+  const v = document.getElementById('reel');
+  const b = document.querySelector('.pause');
+  const show = () => {
+    b.setAttribute('aria-label', (v.paused ? 'Play' : 'Pause') + ' background video');
+    b.querySelector('path').setAttribute('d', v.paused ? 'M7 4v16l14-8z' : 'M7 5h4v14H7zM13 5h4v14h-4z');
+  };
+  v.muted = true;
+  v.addEventListener('play', show);
+  v.addEventListener('pause', show);
+  b.addEventListener('click', () => v.paused ? v.play().catch(show) : v.pause());
+  show();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(show);
+}
