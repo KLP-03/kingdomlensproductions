@@ -113,6 +113,7 @@
       const want = plan.flatMap(([, items]) => items).map(v => [('film ' + v.kind).trim(), v.id, v.title, v.text].join('|')).join('\n') + (rest.length ? JSON.stringify(rest) : '');
       if (want === (spot.drawn ?? now(spot))) continue;
       spot.drawn = want;
+      spot.built ??= [...spot.querySelectorAll('.films, .trio, .show-more')];
       spot.querySelectorAll('.films, .trio, .show-more').forEach(x => x.remove());
       spot.querySelector('.after').before(...boxes(plan));
       if (rest.length) spot.querySelector('.after').before(showMore(rest));
@@ -129,7 +130,19 @@
     fetch(SHEET, { signal: stop.signal }).then(r => r.ok ? r.text() : '').then(text => {
       if (!text || text === last) return;
       const all = read(text);
-      if (!all) return;
+      if (!all) {
+        // Nothing usable in the sheet now, so drop the saved copy and go back to what's built in
+        try { sessionStorage.removeItem(key); } catch { /* storage is off */ }
+        for (const spot of spots) {
+          if (!spot.built || spot.querySelector('.frame')) continue;
+          spot.querySelectorAll('.films, .trio, .show-more').forEach(x => x.remove());
+          spot.querySelector('.after').before(...spot.built);
+          spot.classList.remove('empty');
+          spot.built = spot.drawn = undefined;
+        }
+        document.dispatchEvent(new Event('videos'));
+        return;
+      }
       draw(all);
       try { sessionStorage.setItem(key, text); } catch { /* storage is off */ }
     }).catch(() => {});
