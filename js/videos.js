@@ -2,7 +2,7 @@
 // The videos already in the page stay up if the sheet can't be reached.
 {
   // One tab per page. The numbers are the tabs' ids, so renaming a tab is safe.
-  const TABS = { 'Homepage': 101, 'Portfolio': 0, 'Brand Films': 102, 'Ads and Commercials': 103, 'Event Coverage': 104, 'Podcast Production': 105, 'Editing': 106 };
+  const TABS = { 'Homepage': 101, 'Portfolio': 0, 'Brand Films': 102, 'Ads and Commercials': 103, 'Event Coverage': 104, 'Podcast Production': 105, 'Editing': 106, 'Content Days': 107 };
   const page = document.currentScript.dataset.sheet;
   const LIMIT = page === 'Homepage' ? 3 : 6; // videos shown at once: per page, or per section on the portfolio
   const SHEET = 'https://docs.google.com/spreadsheets/d/1gN4dKxAco97LS11ELI77NdeBeMIW-tD_Zk5mATZ6lpI/gviz/tq?tqx=out:csv&headers=1&gid=' + TABS[page];
