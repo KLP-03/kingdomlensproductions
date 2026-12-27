@@ -35,12 +35,12 @@ header{position:sticky;top:0;z-index:10;background:var(--black);border-bottom:1p
 #nav .btn{min-height:44px;padding:8px 20px;font-size:16px}
 .menu{display:none}
 
-.hero{position:relative;display:grid;align-items:end;overflow:hidden;background:#080808}
-.hero:has(video){min-height:min(780px,calc(100svh - 73px))}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero video+.hero-text{background:linear-gradient(to top,rgba(8,8,8,.94),rgba(8,8,8,.6) 65%,rgba(8,8,8,.4))}
-@media(min-width:821px){.hero video+.hero-text{background:linear-gradient(to top,rgba(8,8,8,.92),rgba(8,8,8,.45) 30%,rgba(8,8,8,0) 50%),linear-gradient(to right,rgba(8,8,8,.62),rgba(8,8,8,.58) 50%,rgba(8,8,8,.51) 72%,rgba(8,8,8,.5))}}
-.hero-text{position:relative;display:grid;align-content:end;gap:clamp(24px,3vw,40px);min-height:inherit;padding:clamp(48px,6vw,88px) max(var(--gutter),calc((100vw - 1240px)/2))}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#080808;border-bottom:1px solid var(--line)}
+.hero{min-height:min(820px,calc(100svh - 73px))}
+.hero video{position:absolute;inset:0 0 0 50%;width:50%;height:100%;object-fit:cover}
+.hero-text{grid-column:1}
+.hero-text{display:grid;align-content:center;gap:clamp(24px,3vw,40px);padding:clamp(40px,4vw,64px) clamp(28px,4vw,64px) clamp(40px,4vw,64px) max(var(--gutter),calc((100vw - 1240px)/2))}
+.hero h1{font-size:clamp(46px,min(5.9vw,11.5svh),86px);line-height:.92}
 h1{font-size:clamp(50px,9.2vw,132px);line-height:.88}
 .hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 48px;padding-top:clamp(20px,2.4vw,32px);border-top:3px solid var(--gold)}
 .hero-foot p{flex:1 1 20em;max-width:34em;font-size:clamp(17px,1.5vw,20px);color:var(--text)}
@@ -222,9 +222,12 @@ dd{margin:0;color:var(--soft);max-width:34em}
   .price .wrap,.start,.faq .wrap,.film.lead{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
-  #reel{object-position:71% 50%}
   .acts{width:100%}
   .svc>img{min-height:0;aspect-ratio:3/2}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero{min-height:0}
+  .hero video{position:static;width:100%;height:auto;aspect-ratio:1/1;max-height:44svh}
+  .hero-text{padding:28px var(--gutter) 40px}
   .svc-text{padding-inline:var(--gutter)}
   .film.tall,.film.up{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:end}
   .trio{grid-template-columns:minmax(0,1fr)}
