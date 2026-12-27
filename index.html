@@ -2,536 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Kingdom Lens Productions — Atlanta video production agency. Cinematic content, brand films, and content retainers for Atlanta businesses.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlanta Video Production | Kingdom Lens Productions</title>
+<meta name="description" content="Kingdom Lens Productions is an Atlanta video production company creating brand films, commercials and event coverage for brands, ministries and organizations.">
+<link rel="canonical" href="https://kingdomlensproductions.com/">
 <meta name="theme-color" content="#080808">
-<title>Kingdom Lens Productions — Atlanta Video Production</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atlanta Video Production | Kingdom Lens Productions">
+<meta property="og:description" content="Kingdom Lens Productions is an Atlanta video production company creating brand films, commercials and event coverage for brands, ministries and organizations.">
+<meta property="og:url" content="https://kingdomlensproductions.com/">
+<meta property="og:image" content="https://kingdomlensproductions.com/images/james-camera.jpg">
+<link rel="preload" href="fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Kingdom Lens Productions", "url": "https://kingdomlensproductions.com/", "logo": "https://kingdomlensproductions.com/images/logo.png", "image": "https://kingdomlensproductions.com/images/james-camera.jpg", "email": "info@kingdomlensproductions.com", "description": "Video production company in Atlanta creating brand films, commercials, event coverage and podcasts for brands, ministries and organizations.", "founder": {"@type": "Person", "name": "James Hortman"}, "areaServed": [{"@type": "City", "name": "Atlanta"}, {"@type": "City", "name": "Sandy Springs"}], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brand Films", "url": "https://kingdomlensproductions.com/brand-films/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ads and Commercials", "url": "https://kingdomlensproductions.com/ads-and-commercials/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Event Coverage", "url": "https://kingdomlensproductions.com/event-coverage/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Podcast Production", "url": "https://kingdomlensproductions.com/podcast-production/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Editing", "url": "https://kingdomlensproductions.com/editing/"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a video cost?", "acceptedAnswer": {"@type": "Answer", "text": "Event coverage starts at $550, commercials start at $1,200, and short-form edits start at $75 per video. Larger projects are quoted once we know what you need."}}, {"@type": "Question", "name": "How long does it take to get my video?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the project. We agree on a delivery date with you before the shoot, so you know when to expect your video."}}, {"@type": "Question", "name": "Where do you work?", "acceptedAnswer": {"@type": "Answer", "text": "Kingdom Lens Productions is based in Sandy Springs, Georgia, and films across metro Atlanta. Events more than about 20 miles from Sandy Springs carry a travel fee."}}, {"@type": "Question", "name": "What happens after I fill out the form?", "acceptedAnswer": {"@type": "Answer", "text": "We read it and reach out to you personally. If it looks like a good fit, we send you a link to book a time to talk."}}]}]</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
-  <div onclick="showPage('home')" style="cursor:pointer;">
-    <img src="images/logo.png" alt="Kingdom Lens Productions" class="nav-logo-img">
+<header>
+  <div class="bar">
+    <a href="./" aria-label="Kingdom Lens Productions home"><img src="images/logo-wide.png" alt="Kingdom Lens Productions" width="720" height="195"></a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="portfolio/">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="start/">Let's Work Together</a>
+    </nav>
   </div>
-  <div class="nav-links">
-    <a onclick="showPage('home')">Home</a>
-    <a onclick="showPage('about')">About</a>
-    <a onclick="showPage('portfolio')">Portfolio</a>
-    <a onclick="showPage('pricing')">Services</a>
-    <a onclick="showPage('booking')" class="nav-cta">Let's Work Together</a>
-  </div>
-  <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Toggle navigation" aria-expanded="false">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-</nav>
+</header>
 
-<div class="mobile-nav" id="mobileNav" aria-hidden="true">
-  <div class="mobile-nav-inner">
-    <a onclick="showPage('home')">Home</a>
-    <a onclick="showPage('about')">About</a>
-    <a onclick="showPage('portfolio')">Portfolio</a>
-    <a onclick="showPage('pricing')">Services</a>
-    <a onclick="showPage('booking')" class="mobile-nav-cta">Let's Work Together</a>
-  </div>
-</div>
-
-<!-- HOME -->
-<div class="page active" id="home">
-  <div class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
-    <div class="hero-content">
-      <img src="images/logo.png" alt="Kingdom Lens Productions" class="hero-logo">
-      <div class="hero-eyebrow">Atlanta Video Production</div>
-      <h1>Content<br><span class="gold">With</span><br><span class="outline">Purpose</span></h1>
-      <p class="hero-sub">We help Atlanta businesses show up like the brand they're building, through cinematic content that gets attention and builds trust.</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="https://calendly.com/kingdomlensproductions" target="_blank">Let's Work Together</a>
-        <a class="btn-ghost" onclick="showPage('portfolio')">View Our Work</a>
-      </div>
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Atlanta Video Production for Brands, Ministries and Organizations Ready to Be Seen</h1>
+      <p>Kingdom Lens Productions creates brand films, commercials and event coverage that turn attention into trust, and trust into business.</p>
+      <div class="acts"><a class="btn" href="start/">Let's Work Together</a><a class="link" href="#work">See our work</a></div>
     </div>
-    <div class="hero-scroll"><span>Scroll</span><div class="scroll-bar"></div></div>
-  </div>
+    <div class="hero-photo"><img src="images/james-camera.jpg" alt="James Hortman, founder of Kingdom Lens Productions, holding a cinema camera" width="886" height="886" fetchpriority="high"></div>
+  </section>
 
-  <div class="showcase-section">
-    <div class="showcase-inner">
-      <div class="eyebrow-line">Featured Work</div>
-      <h2 class="sec-title">The Work<br>Speaks for Itself.</h2>
-      <p class="sec-sub">From brand films to content days, here's what we create for businesses ready to be seen.</p>
-      <div class="showcase-hero">
-        <div class="showcase-hero-frame">
-          <div class="yt-thumb" data-vid="hKAvuh6ddkk" onclick="loadYT(this)" style="position:absolute;inset:0;">
-            <img src="https://img.youtube.com/vi/hKAvuh6ddkk/maxresdefault.jpg" alt="Google event production by Kingdom Lens" loading="lazy">
-            <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          </div>
-        </div>
-        <div class="showcase-hero-info">
-          <div class="showcase-hero-type">Corporate & B2B</div>
-          <div class="showcase-hero-title">Google</div>
-          <div class="showcase-hero-desc">Event production for Google's kids robotics program in Atlanta. Full event coverage, direction, and post-production by Kingdom Lens.</div>
-          <a class="btn-ghost" onclick="showPage('portfolio')">View All Work</a>
-        </div>
-      </div>
-      <div style="text-align:center;margin-top:48px;">
-        <a class="btn-primary" href="https://calendly.com/kingdomlensproductions/production-consult" target="_blank">Let's Work Together</a>
-      </div>
+  <div class="names"><p>We've filmed for <b>Google</b> <b>Eagles Nest Church</b> <b>The Creative Corporate</b> <b>All Things JV</b></p></div>
+
+  <section class="band" id="services"><div class="wrap">
+    <h2>What we make</h2>
+    <ul class="rows">
+      <li><a href="brand-films/"><h3>Brand Films</h3><p>Your story, told on screen, so people know who you are and why it matters.</p><span>See details</span></a></li>
+      <li><a href="ads-and-commercials/"><h3>Ads and Commercials</h3><p>Concept, script, shoot and edit for spots that run on social and beyond.</p><span>From $1,200</span></a></li>
+      <li><a href="event-coverage/"><h3>Event Coverage</h3><p>Recaps, highlight films and social clips from conferences, services and galas.</p><span>From $550</span></a></li>
+      <li><a href="podcast-production/"><h3>Podcast Production</h3><p>Full episodes filmed and edited, with clips ready to post.</p><span>By quote</span></a></li>
+      <li><a href="editing/"><h3>Editing</h3><p>You have the footage. We turn it into something worth watching.</p><span>From $75</span></a></li>
+    </ul>
+    <div class="after"><a class="btn" href="start/">Let's Work Together</a></div>
+  </div></section>
+
+  <section class="band work" id="work"><div class="wrap">
+    <h2>The work speaks</h2>
+    <div class="films">
+      <article class="film lead">
+        <button class="play" type="button" data-vid="hKAvuh6ddkk" aria-label="Play Google x REC Foundation video"><img src="https://img.youtube.com/vi/hKAvuh6ddkk/maxresdefault.jpg" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></i></button>
+        <div><h3>Google x REC Foundation</h3><p>A recap film of the annual STEM robotics event that brings Douglas County students to Legacy Arena, with student and staff interviews.</p></div>
+      </article>
+      <article class="film">
+        <button class="play" type="button" data-vid="CvRvaJgvp8E" aria-label="Play Eagles Nest Church video"><img src="https://img.youtube.com/vi/CvRvaJgvp8E/maxresdefault.jpg" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></i></button>
+        <div><h3>Eagles Nest Church</h3><p>Men's March Madness at Top Golf: a night of competition and brotherhood the congregation could relive and share.</p></div>
+      </article>
+      <article class="film">
+        <button class="play" type="button" data-vid="V9_oJQO_DQg" aria-label="Play The Creative Clubhouse video"><img src="https://img.youtube.com/vi/V9_oJQO_DQg/maxresdefault.jpg" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></i></button>
+        <div><h3>The Creative Clubhouse</h3><p>Event coverage for The Creative Corporate, from the fireside chat to the candid moments in the room.</p></div>
+      </article>
     </div>
-  </div>
+    <div class="after acts"><a class="btn" href="start/">Let's Work Together</a><a class="link" href="portfolio/">View the full portfolio</a></div>
+  </div></section>
 
-  <div class="divider"></div>
+  <!-- TESTIMONIALS GO HERE: two or three real client quotes with name, role and organization. Left out until James has them. -->
 
-  <div class="pillars-section">
-    <div class="eyebrow-line" style="justify-content:flex-start;margin-bottom:16px;">The System</div>
-    <h2 class="sec-title" style="text-align:left;">The Content<br>Blueprint</h2>
-    <p class="sec-sub" style="text-align:left;margin:0;">The 4-step process behind every piece of content we create.</p>
-    <div class="pillars-grid">
-      <div class="pillar-card"><div class="pillar-num">01</div><div class="pillar-name">Engage & Intrigue</div><p class="pillar-desc">We stop the scroll in the first 2 seconds. Every piece of content we create is engineered to earn attention in a crowded feed.</p></div>
-      <div class="pillar-card"><div class="pillar-num">02</div><div class="pillar-name">Infotain Them</div><p class="pillar-desc">We educate your audience while entertaining them, building genuine connection and positioning you as the expert they already trust.</p></div>
-      <div class="pillar-card"><div class="pillar-num">03</div><div class="pillar-name">Authority Ascension</div><p class="pillar-desc">Through consistent, high-quality content we elevate you to the undisputed authority in your market, the name people think of first.</p></div>
-      <div class="pillar-card"><div class="pillar-num">04</div><div class="pillar-name">Omnipresent Symphony</div><p class="pillar-desc">We make you show up everywhere your ideal client is, so by the time they're ready to buy, they already know, like, and trust you.</p></div>
+  <section class="band" id="about"><div class="wrap about">
+    <img src="images/james.jpg" alt="Portrait of James Hortman" width="886" height="886" loading="lazy">
+    <div>
+      <blockquote>The right story, told the right way, changes everything.</blockquote>
+      <p>James Hortman spent seven years as a software engineer before he picked up a camera for a living. He brings the same discipline to film: understand the goal first, then build toward it.</p>
+      <p>Faith, family and discipline sit behind every project. We learn your goals, your audience and your brand before a single camera comes out of the bag.</p>
+      <div class="after"><a class="btn" href="start/">Let's Work Together</a></div>
     </div>
-  </div>
+  </div></section>
 
-  <div class="divider"></div>
-  <div class="proof-strip"><p>"People buy from brands they know, like, and trust.<br><strong>We build the content that gets you there.</strong>"</p></div>
-  <div class="divider"></div>
+  <section class="band faq" id="faq"><div class="wrap">
+    <div><h2>Good to know</h2></div>
+    <div>
+      <details class="q" open><summary>How much does a video cost?</summary><p>Event coverage starts at $550, commercials start at $1,200, and short-form edits start at $75 per video. Larger projects are quoted once we know what you need.</p></details>
+      <details class="q"><summary>How long does it take to get my video?</summary><p>It depends on the project. We agree on a delivery date with you before the shoot, so you know when to expect your video.</p></details>
+      <details class="q"><summary>Where do you work?</summary><p>Kingdom Lens Productions is based in Sandy Springs, Georgia, and films across metro Atlanta. Events more than about 20 miles from Sandy Springs carry a travel fee.</p></details>
+      <details class="q"><summary>What happens after I fill out the form?</summary><p>We read it and reach out to you personally. If it looks like a good fit, we send you a link to book a time to talk.</p></details>
+      <div class="after"><a class="btn" href="start/">Let's Work Together</a></div>
+    </div>
+  </div></section>
 
-  <div class="niches-section">
-    <div class="eyebrow-line" style="justify-content:flex-start;margin-bottom:16px;">Industries We Serve</div>
-    <h2 class="sec-title" style="text-align:left;">Who We Work With</h2>
-    <div class="niches-grid">
-      <div class="niche-item"><span class="niche-icon">🏠</span><div class="niche-name">Real Estate</div></div>
-      <div class="niche-item"><span class="niche-icon">⚖️</span><div class="niche-name">Law Firms</div></div>
-      <div class="niche-item"><span class="niche-icon">🦷</span><div class="niche-name">Dental & Medical</div></div>
-      <div class="niche-item"><span class="niche-icon">💰</span><div class="niche-name">Finance</div></div>
-      <div class="niche-item"><span class="niche-icon">🎉</span><div class="niche-name">Events</div></div>
-      <div class="niche-item"><span class="niche-icon">💪</span><div class="niche-name">Fitness & Gyms</div></div>
-      <div class="niche-item"><span class="niche-icon">🎯</span><div class="niche-name">Coaches</div></div>
-      <div class="niche-item"><span class="niche-icon">💅</span><div class="niche-name">Beauty & Aesthetics</div></div>
-    </div>
-  </div>
+  <section class="band close"><div class="wrap">
+    <h2>Let's tell your story</h2>
+    <p>Tell us about your project in a short form. We'll read it and reach out to you personally.</p>
+    <a class="btn dark" href="start/">Let's Work Together</a>
+    <p class="starter">Just getting started? <a href="start/">Ask about our starter options.</a></p>
+  </div></section>
+</main>
 
-  <div class="home-cta">
-    <h2><em>Ready to be undeniable?</em>Let's Build<br>Your Brand.</h2>
-    <p>We take on clients we know we can deliver results for. Let's talk and see if we're a fit.</p>
-    <a class="btn-primary" href="https://calendly.com/kingdomlensproductions" target="_blank">Let's Work Together</a>
-  </div>
-
-  <footer>
-    <div onclick="showPage('home')" style="cursor:pointer;"><img src="images/logo.png" alt="Kingdom Lens" class="footer-logo-img"></div>
-    <div class="footer-links">
-      <a onclick="showPage('about')">About</a>
-      <a onclick="showPage('portfolio')">Portfolio</a>
-      <a onclick="showPage('pricing')">Services</a>
-      <a onclick="showPage('booking')">Book a Call</a>
-    </div>
-    <div class="footer-copy">&copy; 2026 Kingdom Lens Productions &middot; Atlanta, GA</div>
-  </footer>
-</div>
-
-<!-- ABOUT -->
-<div class="page" id="about">
-  <div class="about-hero">
-    <div class="about-hero-inner">
-      <div class="page-tag">About Kingdom Lens</div>
-      <h1>Built on Faith,<br>Film & <em>Purpose.</em></h1>
-    </div>
-  </div>
-  <div class="about-body">
-    <div class="about-photo">
-      <img src="images/James2.jpeg" alt="James Hortman, Kingdom Lens Productions">
-    </div>
-    <div class="about-text">
-      <h2>James Hortman, founder of Kingdom Lens Productions.</h2>
-      <p>Kingdom Lens wasn't built in a boardroom. It was built on a belief that every business has a story worth telling and that <em><strong>the right story, told the right way, changes everything.</strong></em></p>
-      <p>Based in Atlanta, we work with local businesses who are serious about growth. Not hobbyists. Not dabblers. <strong>Business owners who understand that visibility is everything</strong> and are ready to invest in showing up like the leader they already are.</p>
-      <p>Our approach is simple: we don't just show up and shoot. We become a <strong>strategic content partner</strong>, understanding your goals, your audience, and your brand before a single camera comes out of the bag.</p>
-      <div class="about-values">
-        <div class="about-value"><div class="about-value-label">Core Value</div><div class="about-value-text">Faith-driven work with excellence as the standard</div></div>
-        <div class="about-value"><div class="about-value-label">Approach</div><div class="about-value-text">Strategic partner, not just a videographer</div></div>
-        <div class="about-value"><div class="about-value-label">Mission</div><div class="about-value-text">Make Atlanta businesses impossible to ignore</div></div>
-        <div class="about-value"><div class="about-value-label">Promise</div><div class="about-value-text">Maximum output, every single session</div></div>
-      </div>
-    </div>
-  </div>
-  <footer>
-    <div onclick="showPage('home')" style="cursor:pointer;"><img src="images/logo.png" alt="Kingdom Lens" class="footer-logo-img"></div>
-    <div class="footer-links"><a onclick="showPage('home')">Home</a><a onclick="showPage('portfolio')">Portfolio</a><a onclick="showPage('pricing')">Services</a><a onclick="showPage('booking')">Book a Call</a></div>
-    <div class="footer-copy">&copy; 2026 Kingdom Lens Productions &middot; Atlanta, GA</div>
-  </footer>
-</div>
-
-<!-- PORTFOLIO -->
-<div class="page" id="portfolio">
-  <div class="portfolio-hero">
-    <div class="portfolio-hero-inner">
-      <div class="page-tag">Our Work</div>
-      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,10vw,128px);line-height:0.88;letter-spacing:2px;">The Work<br>Speaks.</h1>
-    </div>
-  </div>
-
-  <div class="port-filter">
-    <button class="filter-btn active" onclick="filterPort('all',this)">All Work</button>
-    <button class="filter-btn" onclick="filterPort('commercial',this)">Commercials</button>
-    <button class="filter-btn" onclick="filterPort('content',this)">Content Days</button>
-    <button class="filter-btn" onclick="filterPort('events',this)">Events</button>
-    <button class="filter-btn" onclick="filterPort('interview',this)">Interviews</button>
-    <button class="filter-btn" onclick="filterPort('podcast',this)">Podcasts</button>
-    <button class="filter-btn" onclick="filterPort('corporate',this)">Corporate</button>
-  </div>
-
-  <div class="port-entries">
-
-    <div class="port-entry" data-type="corporate">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="hKAvuh6ddkk" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/hKAvuh6ddkk/maxresdefault.jpg" alt="Google STEM Robotics Event" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Corporate</div>
-        <h3 class="port-entry-title">Google x REC Foundation — STEM Robotics</h3>
-        <div class="port-entry-client">Google</div>
-        <p class="port-entry-desc">An annual event Kingdom Lens has been trusted to document year after year. Google and the REC Foundation bring Douglas County schools to Legacy Arena to give underrepresented youth hands-on experience with robotics and STEM. Kingdom Lens captured student and staff interviews and delivered a recap film Google uses to document their impact across national tour stops.</p>
-      </div>
-    </div>
-
-    <div class="port-entry port-entry--vertical" data-type="commercial">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="M9DcYXEbD8Q" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/M9DcYXEbD8Q/maxresdefault.jpg" alt="Stella Rosa Spec Commercial" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Commercial · Spec</div>
-        <h3 class="port-entry-title">Stella Rosa — Spec Commercial</h3>
-        <div class="port-entry-client">Spec</div>
-        <p class="port-entry-desc">A spec commercial built around Atlanta recording artist Mulodiq and the idea that creativity deserves a proper reward. The concept follows him through his studio session — writing, recording, refining — and ends with him winding down with a glass of Stella Rosa. A lifestyle piece that repositions the brand as a companion to the creative process.</p>
-      </div>
-    </div>
-
-    <div class="port-entry port-entry--vertical" data-type="commercial">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="cuxj4zG0lIQ" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/cuxj4zG0lIQ/maxresdefault.jpg" alt="Red Bull Spec Commercial" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Commercial · Spec</div>
-        <h3 class="port-entry-title">Red Bull — Spec Commercial</h3>
-        <div class="port-entry-client">Spec</div>
-        <p class="port-entry-desc">Shot on-site during KMO Shamaal's writing camp, this Red Bull spec was built around a simple reframe: Red Bull isn't just for action sports. Developed in partnership with The Creative Corporate, the concept leans into a moody, atmospheric aesthetic — positioning Red Bull as the drink of late-night studio sessions and creative gatherings where real work gets made.</p>
-      </div>
-    </div>
-
-    <div class="port-entry" data-type="interview">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="EkKnMfV0PsM" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/EkKnMfV0PsM/maxresdefault.jpg" alt="KMO Shamaal Artist Interview" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Interview</div>
-        <h3 class="port-entry-title">KMO Shamaal — Artist Interview</h3>
-        <div class="port-entry-client">KMO Shamaal</div>
-        <p class="port-entry-desc">KMO Shamaal sat down with Kingdom Lens to share his story — where he grew up, what drew him to music, what brought him to Christ, and why he chose Christian R&B as his lane. The goal was to give his fanbase a deeper look at who he is as a person, converting casual listeners into true fans invested in his journey.</p>
-      </div>
-    </div>
-
-    <div class="port-entry" data-type="interview">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="aJDNoUhqxRg" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/aJDNoUhqxRg/maxresdefault.jpg" alt="Ayoflye Artist Interview" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Interview</div>
-        <h3 class="port-entry-title">Ayoflye — Artist Interview</h3>
-        <div class="port-entry-client">Dope Records</div>
-        <p class="port-entry-desc">Atlanta producer and artist Ayoflye sat down with Kingdom Lens to share his story — his creative process, why he makes music, and what drives him as an artist under Dope Records. The interview was produced to give fans a behind-the-scenes look at who he is ahead of a listening party, converting curiosity into anticipation.</p>
-      </div>
-    </div>
-
-    <div class="port-entry port-entry--vertical" data-type="content">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="WEnmbBRTB3c" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/WEnmbBRTB3c/maxresdefault.jpg" alt="KMO Shamaal Rodeo Content Day" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Content Day</div>
-        <h3 class="port-entry-title">KMO Shamaal — Rodeo</h3>
-        <div class="port-entry-client">KMO Shamaal</div>
-        <p class="port-entry-desc">KMO Shamaal is an ongoing content day client of Kingdom Lens. For this session, we took it to a downtown Atlanta rooftop to capture vertical content for his song "Rodeo." The goal: keep him consistently visible on social media and grow his fanbase one high-quality piece of content at a time.</p>
-      </div>
-    </div>
-
-    <div class="port-entry port-entry--vertical" data-type="content">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="YM-xE2Taxmo" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/YM-xE2Taxmo/maxresdefault.jpg" alt="KMO Shamaal Lyric Breakdown Reciprocation" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Content Day</div>
-        <h3 class="port-entry-title">KMO Shamaal — Lyric Breakdown: Reciprocation</h3>
-        <div class="port-entry-client">KMO Shamaal</div>
-        <p class="port-entry-desc">On one of his recurring content days, KMO Shamaal walked through the meaning behind his song "Reciprocation" line by line. Lyric breakdowns give fans context, build connection, and drive repeat listens — exactly the kind of content that turns a song into a moment.</p>
-      </div>
-    </div>
-
-    <div class="port-entry port-entry--vertical" data-type="content">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="e_fqmmTYNGU" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/e_fqmmTYNGU/maxresdefault.jpg" alt="JV Moore 7 Day Devotional" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Content Day</div>
-        <h3 class="port-entry-title">JV Moore — 7 Day Devotional</h3>
-        <div class="port-entry-client">All Things JV</div>
-        <p class="port-entry-desc">JV Moore is a monthly content day client of Kingdom Lens. A men's ministry leader, personal trainer, life coach, and author, JV runs All Things JV — a platform built around bringing men and people to Christ through daily, intentional content. This short is from his recurring 7-day devotional series, produced monthly to keep his message consistent and his audience growing.</p>
-      </div>
-    </div>
-
-    <div class="port-entry" data-type="podcast">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="vk2k5giL-bo" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/vk2k5giL-bo/maxresdefault.jpg" alt="Truth Hurts Podcast JV Moore" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Podcast</div>
-        <h3 class="port-entry-title">Truth Hurts Podcast — JV Moore</h3>
-        <div class="port-entry-client">All Things JV</div>
-        <p class="port-entry-desc">JV Moore is a men's ministry leader, personal trainer, life coach, and author whose platform All Things JV is built around calling men and people into a life of purpose and faith. Kingdom Lens produces his Truth Hurts podcast — capturing raw, honest conversations designed to challenge listeners, build community, and grow his audience across platforms.</p>
-      </div>
-    </div>
-
-    <div class="port-entry port-entry--vertical" data-type="events">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="7BnzfeG9S_g" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/7BnzfeG9S_g/maxresdefault.jpg" alt="KMO Shamaal Writing Camp" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Event Coverage</div>
-        <h3 class="port-entry-title">KMO Shamaal — Writing Camp</h3>
-        <div class="port-entry-client">The Creative Corporate</div>
-        <p class="port-entry-desc">Atlanta Christian R&B artist KMO Shamaal brought together songwriters, producers, and artists at Atlanta Sound Factory for a full-day writing camp in partnership with The Creative Corporate — a consulting and branding firm dedicated to coaching multidimensional creatives. Kingdom Lens captured the energy, the collaboration, and the creative process, delivering highlight coverage that documented a pivotal moment in the development of his next EP.</p>
-      </div>
-    </div>
-
-    <div class="port-entry port-entry--vertical" data-type="events">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="V9_oJQO_DQg" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/V9_oJQO_DQg/maxresdefault.jpg" alt="The Creative Clubhouse Event Recap" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Event Coverage</div>
-        <h3 class="port-entry-title">The Creative Clubhouse — Event Recap</h3>
-        <div class="port-entry-client">The Creative Corporate</div>
-        <p class="port-entry-desc">The Creative Clubhouse is a recurring event produced by The Creative Corporate, a consulting and branding firm dedicated to coaching innovative and multidimensional creative professionals. Kingdom Lens provided full event coverage — capturing the fireside chat, candid moments, and the energy of a room full of creatives finding their community and building their brands.</p>
-      </div>
-    </div>
-
-    <div class="port-entry port-entry--vertical" data-type="events">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="CvRvaJgvp8E" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/CvRvaJgvp8E/maxresdefault.jpg" alt="Eagles Nest Men's March Madness" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Event Coverage</div>
-        <h3 class="port-entry-title">Eagles Nest — Men's March Madness</h3>
-        <div class="port-entry-client">Eagles Nest Church</div>
-        <p class="port-entry-desc">Eagles Nest Church took their single men's ministry to Top Golf for an evening of competition, community, and brotherhood. Kingdom Lens captured the highlights of the night — including aerial drone coverage — and delivered a recap film the congregation could relive and share.</p>
-      </div>
-    </div>
-
-    <div class="port-entry" data-type="content">
-      <div class="port-entry-video">
-        <div class="yt-thumb" data-vid="7Tt8JQgrq7Y" onclick="loadYT(this)">
-          <img src="https://img.youtube.com/vi/7Tt8JQgrq7Y/maxresdefault.jpg" alt="Sy the Southern Yankee - What We Talkin Bout" loading="lazy">
-          <div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
-      </div>
-      <div class="port-entry-info">
-        <div class="port-entry-type">Content Day</div>
-        <h3 class="port-entry-title">Sy the Southern Yankee — What We Talkin Bout</h3>
-        <div class="port-entry-client">Sy the Southern Yankee</div>
-        <p class="port-entry-desc">Atlanta Christian rap artist Sy the Southern Yankee is an ongoing content day client of Kingdom Lens. On one of our recurring shoot days, we turned a city drive into a performance visual for his track "What We Talkin Bout" — keeping him visible online, feeding his audience consistently, and building the kind of momentum that compounds over time.</p>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="port-cta">
-    <p>Like what you see?</p>
-    <a class="btn-primary" href="https://calendly.com/kingdomlensproductions" target="_blank">Let's Work Together</a>
-  </div>
-
-  <footer>
-    <div onclick="showPage('home')" style="cursor:pointer;"><img src="images/logo.png" alt="Kingdom Lens" class="footer-logo-img"></div>
-    <div class="footer-links"><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('pricing')">Services</a><a onclick="showPage('booking')">Book a Call</a></div>
-    <div class="footer-copy">&copy; 2026 Kingdom Lens Productions &middot; Atlanta, GA</div>
-  </footer>
-</div>
-
-<!-- PRICING -->
-<div class="page" id="pricing">
-  <div class="pricing-hero">
-    <div class="pricing-hero-inner">
-      <div class="page-tag">Services & Investment</div>
-      <h1>Simple.<br>Transparent.<br>Powerful.</h1>
-      <p class="pricing-note">Retainers from $2,200/month. Brand Films from $2,500. Every package is built around your goals.</p>
-    </div>
-  </div>
-  <div class="pricing-body">
-    <div class="eyebrow-line" style="justify-content:flex-start;margin-bottom:16px;">Monthly Retainers</div>
-    <h2 class="sec-title" style="text-align:left;">Your Content. Handled.</h2>
-    <p class="sec-sub" style="text-align:left;margin:0 0 52px;">Built around dedicated shoot days. We arrive, capture everything, edit and deliver, maximising your output every session.</p>
-    <div class="retainer-grid">
-      <div class="r-card">
-        <div class="card-tier">Tier 01 &mdash; Starter</div>
-        <div class="card-name">Essentials</div>
-        <div class="card-price-row"><span class="price-from">From</span><span class="price-amount">$2,200</span><span class="price-period">/ mo</span></div>
-        <div class="card-tagline">Everything you need to show up consistently online.</div>
-        <ul class="feat-list">
-          <li>1 dedicated content shoot day per month</li>
-          <li>Up to 12 short-form videos (Reels / TikTok / Shorts)</li>
-          <li>1 hero brand video (60-90 sec)</li>
-          <li>Fully edited and caption-ready delivery</li>
-          <li>Monthly content strategy session</li>
-        </ul>
-      </div>
-      <div class="r-card featured">
-        <div class="card-tier">Tier 02 &mdash; Growth</div>
-        <div class="card-name">Authority</div>
-        <div class="card-price-row"><span class="price-from">From</span><span class="price-amount">$3,500</span><span class="price-period">/ mo</span></div>
-        <div class="card-tagline">Built for businesses serious about becoming the go-to name.</div>
-        <ul class="feat-list">
-          <li>2 shoot days per month</li>
-          <li>Up to 20 short-form videos across all platforms</li>
-          <li>1 hero brand video per month</li>
-          <li>Monthly strategy and performance review</li>
-        </ul>
-      </div>
-      <div class="r-card">
-        <div class="card-tier">Tier 03 &mdash; Full Partner</div>
-        <div class="card-name">Kingdom</div>
-        <div class="card-price-row"><span class="price-from">From</span><span class="price-amount">$5,500</span><span class="price-period">/ mo</span></div>
-        <div class="card-tagline">We become your in-house production team.</div>
-        <ul class="feat-list">
-          <li>Up to 4 shoot days per month</li>
-          <li>Up to 35 short-form videos across every format</li>
-          <li>1 event coverage and recap film included</li>
-          <li>Quarterly brand film (3-5 min)</li>
-          <li>Dedicated content calendar and strategy</li>
-          <li>Aerial drone coverage <span class="coming-tag">Coming Soon</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="scope-note"><p>All deliverables are based on content captured during your scheduled shoot day. Kingdom Lens will always arrive prepared to maximise output from every session. Unused content does not roll over between months.</p></div>
-    <div style="text-align:center;margin-top:32px;">
-      <a class="btn-primary" href="https://calendly.com/kingdomlensproductions/30min" target="_blank">Let's Work Together</a>
-    </div>
-  </div>
-  <div class="oneoff-section">
-    <div class="eyebrow-line" style="justify-content:flex-start;margin-bottom:16px;">Primary Productions</div>
-    <h2 class="sec-title" style="text-align:left;">Single Projects.<br>Lasting Impact.</h2>
-    <p style="font-size:14px;color:var(--muted2);line-height:1.7;margin-bottom:40px;max-width:560px;">Premium one-off productions that stand alone, or become the starting point for an ongoing content partnership.</p>
-    <div class="oneoff-grid">
-      <div class="oneoff-card"><span class="oneoff-icon">🎬</span><div class="oneoff-name">Brand Film</div><div class="oneoff-price">From $2,500</div><p class="oneoff-desc">Cinematic 2-5 min film telling your brand story. Shot on premium cameras with professional colour grade. The foundation of your content strategy.</p></div>
-      <div class="oneoff-card"><span class="oneoff-icon">📦</span><div class="oneoff-name">Product Shoot</div><div class="oneoff-price">From $1,800</div><p class="oneoff-desc">Launch a new product with cinematic video and photo content. Soap, clothing, cologne, food, any physical product that needs to look its best.</p></div>
-      <div class="oneoff-card"><span class="oneoff-icon">🎊</span><div class="oneoff-name">Event Coverage</div><div class="oneoff-price">From $2,000</div><p class="oneoff-desc">Highlights reel, key moments, social clips, and full recap film. Delivered within 72 hours of your event.</p></div>
-    </div>
-    <div style="margin-top:2px;background:var(--border);">
-      <div style="padding:32px 36px;background:var(--card);border:1px solid var(--border);">
-        <div style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:20px;">Secondary Services</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;">
-          <div><div class="oneoff-name" style="font-size:18px;">Podcast Production</div><div class="oneoff-price" style="font-size:16px;">From $600/episode</div><p class="oneoff-desc">Multi-camera setup, pro audio, edited episode with social clips.</p></div>
-          <div><div class="oneoff-name" style="font-size:18px;">Interview / Talking Head</div><div class="oneoff-price" style="font-size:16px;">From $425</div><p class="oneoff-desc">Testimonials, thought leadership, expert positioning content.</p></div>
-          <div><div class="oneoff-name" style="font-size:18px;">Editing Only</div><div class="oneoff-price" style="font-size:16px;">From $75/hour</div><p class="oneoff-desc">Already have footage? We'll edit, colour grade, and deliver.</p></div>
-          <div style="opacity:0.45;"><div class="oneoff-name" style="font-size:18px;">Aerial / Drone</div><div class="oneoff-price" style="font-size:16px;color:var(--muted);">Coming Soon</div><p class="oneoff-desc">FAA-licensed aerial coverage. Available soon.</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <footer>
-    <div onclick="showPage('home')" style="cursor:pointer;"><img src="images/logo.png" alt="Kingdom Lens" class="footer-logo-img"></div>
-    <div class="footer-links"><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('portfolio')">Portfolio</a><a onclick="showPage('booking')">Book a Call</a></div>
-    <div class="footer-copy">&copy; 2026 Kingdom Lens Productions &middot; Atlanta, GA</div>
-  </footer>
-</div>
-
-<!-- BOOK A CALL -->
-<div class="page" id="booking">
-  <div class="booking-hero">
-    <div class="booking-hero-inner">
-      <div class="page-tag">Book a Call</div>
-      <h1>Let's Find<br>Your Fit.</h1>
-      <p>Two calls. Both free. Both focused on building something real for your business. Choose the one that fits where you are right now.</p>
-    </div>
-  </div>
-  <div class="booking-body">
-    <div class="booking-options">
-      <div class="booking-card">
-        <span class="booking-card-icon">📱</span>
-        <div class="booking-card-title">Content Day Call</div>
-        <div class="booking-card-desc">A focused 30-minute call for businesses and creators ready to show up consistently on social media. We'll talk about your brand, audience, goals, and what kind of content actually moves the needle for your business, then map out a monthly content strategy that works for your schedule and budget.</div>
-        <ul class="booking-card-details">
-          <li>30 minutes &middot; Virtual</li>
-          <li>Monthly content strategy mapping</li>
-          <li>Package recommendations for your budget</li>
-          <li>Decision maker must be present</li>
-        </ul>
-        <a href="https://calendly.com/kingdomlensproductions/30min" target="_blank" class="booking-btn primary">Book Content Day Call</a>
-      </div>
-      <div class="booking-card">
-        <span class="booking-card-icon">🎬</span>
-        <div class="booking-card-title">Brand Film Consultation</div>
-        <div class="booking-card-desc">A focused 30-minute call for businesses and professionals ready to tell their story on screen. We'll talk about who you are, who you serve, and what you want the world to know about you, then map out a brand film strategy built around your goals, your audience, and your timeline.</div>
-        <ul class="booking-card-details">
-          <li>30 minutes &middot; Virtual</li>
-          <li>Brand film strategy and concept</li>
-          <li>Production timeline and investment</li>
-          <li>Decision maker must be present</li>
-        </ul>
-        <a href="https://calendly.com/kingdomlensproductions/event-coverage-consult" target="_blank" class="booking-btn">Book Brand Film Consult</a>
-      </div>
-    </div>
-    <div style="margin-top:2px;background:var(--border);border:1px solid var(--border);">
-      <div style="padding:32px 36px;background:var(--card);">
-        <div style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:16px;">Other Productions</div>
-        <p style="font-size:14px;color:var(--muted2);line-height:1.7;max-width:600px;">Need event coverage, a product shoot, podcast production, or an editor for existing footage? Use the Brand Film Consult link above and let us know what you're working on. We'll take it from there.</p>
-      </div>
-    </div>
-  </div>
-  <footer>
-    <div onclick="showPage('home')" style="cursor:pointer;"><img src="images/logo.png" alt="Kingdom Lens" class="footer-logo-img"></div>
-    <div class="footer-links"><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('portfolio')">Portfolio</a><a onclick="showPage('pricing')">Services</a></div>
-    <div class="footer-copy">&copy; 2026 Kingdom Lens Productions &middot; Atlanta, GA</div>
-  </footer>
-</div>
-
-<script src="js/main.js"></script>
+<footer><div class="wrap">
+  <div><img src="images/logo-wide.png" alt="Kingdom Lens Productions" width="720" height="195" loading="lazy">
+    Sandy Springs and metro Atlanta, Georgia<br><a href="mailto:info@kingdomlensproductions.com">info@kingdomlensproductions.com</a><br>&copy; 2027 Kingdom Lens Productions</div>
+  <ul>
+    <li><a href="brand-films/">Brand Films</a></li><li><a href="ads-and-commercials/">Ads and Commercials</a></li><li><a href="event-coverage/">Event Coverage</a></li><li><a href="podcast-production/">Podcast Production</a></li><li><a href="editing/">Editing</a></li><li><a href="portfolio/">Portfolio</a></li><li><a href="start/">Let's Work Together</a></li>
+  </ul>
+</div></footer>
+<script src="js/site.js"></script>
 </body>
 </html>
