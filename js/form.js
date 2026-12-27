@@ -21,17 +21,6 @@
   needs.forEach(n => { if (wanted.includes(n.value)) n.checked = true; });
   showEvent();
 
-  // Videos picked on the portfolio page travel with the form
-  try {
-    const picks = Object.values(JSON.parse(localStorage.getItem('picks') || '{}')).filter(t => typeof t === 'string');
-    if (picks.length) {
-      document.getElementById('liked').value = picks.join('; ').slice(0, 1000);
-      const note = form.querySelector('.liked');
-      note.textContent = 'We\'ll also see the videos you picked: ' + picks.join(', ') + '.';
-      note.hidden = false;
-    }
-  } catch { /* storage is off */ }
-
   form.addEventListener('change', e => {
     if (!needs.includes(e.target)) return;
     showEvent();
