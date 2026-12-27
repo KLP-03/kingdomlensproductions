@@ -39,7 +39,7 @@
 }
 
 // Background reel: plays by itself unless the visitor's device asks for less motion
-{
+if (document.getElementById('reel')) {
   const v = document.getElementById('reel');
   const b = document.querySelector('.pause');
   const show = () => {
