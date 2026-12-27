@@ -19,7 +19,10 @@
   document.querySelectorAll('.play').forEach(btn => {
     const img = btn.querySelector('img');
     const drop = () => img.remove();
-    if (img.complete && !img.naturalWidth) drop(); else img.addEventListener('error', drop);
+    // YouTube sends a tiny gray image when a video has no large thumbnail
+    const check = () => { if (img.naturalWidth <= 120) drop(); };
+    img.addEventListener('error', drop);
+    if (img.complete && img.currentSrc) check(); else img.addEventListener('load', check);
     btn.addEventListener('click', () => {
       if (stop) stop();
       const frame = document.createElement('div');

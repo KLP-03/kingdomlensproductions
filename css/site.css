@@ -162,6 +162,20 @@ dd{margin:0;color:var(--soft);max-width:34em}
 .more ul{display:flex;flex-wrap:wrap;gap:0 28px;list-style:none;margin:0;padding:0}
 .more a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font:inherit;border:0;color:var(--gold);text-underline-offset:5px;text-decoration:underline}
 
+.port-top{padding:clamp(56px,8vw,112px) var(--gutter) clamp(36px,4vw,56px)}
+.port-top h1{font-size:clamp(60px,10vw,140px)}
+.port-top p{max-width:32em;margin-top:22px;font-size:clamp(17px,1.4vw,19px);color:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.filters[hidden],[data-group][hidden]{display:none}
+.filters button{min-height:48px;padding:8px 18px;font:inherit;color:inherit;background:none;border:1px solid #6f675c;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.filters button:hover{border-color:var(--gold)}
+.filters button:active{transform:scale(.97)}
+.filters [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:600}
+.sub{color:var(--soft);margin-top:12px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(36px,4vw,56px)}
+.film.up .play,.film.up .frame,.film.solo .play,.film.solo .frame{aspect-ratio:9/16}
+.film.solo{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+
 @media(max-width:820px){
   .menu{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
   .menu svg{width:22px}
@@ -171,13 +185,16 @@ dd{margin:0;color:var(--soft);max-width:34em}
   #nav .btn{margin-top:20px;min-height:52px}
   .rows a{grid-template-columns:minmax(0,1fr) auto}
   .rows p{grid-column:1/-1;grid-row:2}
+  .film.tall{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
   .price .wrap,.start,.faq .wrap,.film.lead{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
   .acts{width:100%}
   .svc>img{min-height:0;aspect-ratio:3/2}
   .svc-text{padding-inline:var(--gutter)}
-  .film.tall{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .film.tall,.film.solo,.film.up{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:end}
+  .trio{grid-template-columns:minmax(0,1fr)}
+  .film.up h3{margin-top:0}
   .svc,.gets,.two,.films,.about .cols{grid-template-columns:minmax(0,1fr)}
   .acts .btn,.after .btn,form .btn{width:100%}
 }
