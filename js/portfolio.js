@@ -29,6 +29,12 @@
     pill.animate(steps, { duration: 340, easing: 'cubic-bezier(.3,.7,.2,1)' });
   };
 
+  // A filter goes away when its section has no videos
+  document.addEventListener('videos', () => {
+    bar.querySelectorAll('button').forEach(b => { b.hidden = !!document.getElementById(b.dataset.show)?.classList.contains('empty'); });
+    place();
+  });
+
   bar.addEventListener('click', e => {
     const btn = e.target.closest('button');
     if (!btn) return;

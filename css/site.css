@@ -236,3 +236,4 @@ dd{margin:0;color:var(--soft);max-width:34em}
   .acts .btn,.after .btn,form .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+[data-videos].empty,.filters button[hidden]{display:none}

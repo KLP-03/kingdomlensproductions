@@ -16,7 +16,7 @@
 // Videos: YouTube only loads after someone presses play. One plays at a time.
 {
   let stop = null;
-  document.querySelectorAll('.play').forEach(btn => {
+  window.wirePlay = btn => {
     const img = btn.querySelector('img');
     const ready = () => btn.classList.remove('wait');
     const drop = () => { img.remove(); ready(); };
@@ -39,7 +39,8 @@
       v.focus();
       stop = () => { frame.replaceWith(btn); stop = null; };
     });
-  });
+  };
+  document.querySelectorAll('.play').forEach(wirePlay);
 }
 
 // Background reel: plays by itself unless the visitor's device asks for less motion
